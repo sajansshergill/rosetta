@@ -1,0 +1,31 @@
+# Runtime data
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+data/quarantine/
+data/*.duckdb
+data/rosetta.duckdb
+
+# Eval run outputs
+evals/results/*
+!evals/results/.gitkeep
+
+# Env / secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+*.egg-info/
+dist/
+build/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+.great_expectations/
+uncommitted/
