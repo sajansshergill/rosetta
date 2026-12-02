@@ -1,0 +1,1 @@
+"""Deliberate data mess: timezone drift, SKU drift, ledger lag."""

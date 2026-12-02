@@ -1,0 +1,38 @@
+# Synthetic retailer configuration. `python -m generator.generate --help` for overrides.
+seed: 42
+
+start_date: 2026-10-01
+end_date: 2026-11-25        # last business day simulated
+as_of_date: 2026-11-26      # extract date: GL postings after this aren't in the file yet
+
+# Orders per day by channel (Poisson-ish, +/- 25%)
+orders_per_day:
+  store: 70
+  online: 45
+  bopis: 10
+
+anonymous_customer_rate: 0.20   # store walk-ins with no loyalty id
+customers: 2500
+
+# Probability a line gets returned, by category
+return_rates:
+  apparel: 0.25
+  footwear: 0.18
+  electronics: 0.10
+  accessories: 0.06
+
+online_mail_return_share: 0.60      # rest are returned in a store (cross-channel)
+cross_channel_link_loss_rate: 0.50  # in-store returns of online orders that lose the order id
+receiptless_store_return_rate: 0.15 # store returns without a receipt
+exchange_rate: 0.20                 # share of apparel store returns that are exchanges
+sellable_rate: 0.85                 # returned items that go back to stock
+
+include_scenarios: true             # also embed the hand-built scenarios (jacket etc.)
+
+mess:
+  utc_timestamp_rate: 0.30
+  sku_drift_rate: 0.15
+  duplicate_line_rate: 0.01
+  uninvoiced_shipment_rate: 0.005
+  returnless_refund_rate: 0.01
+  gl_lag_days: 2

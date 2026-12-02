@@ -1,0 +1,1 @@
+"""Synthetic retail source systems for Rosetta (POS/OMS, Returns, WMS, General Ledger)."""

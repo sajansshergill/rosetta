@@ -1,0 +1,1 @@
+"""Writer for each source system. Each function appends rows to a World."""
