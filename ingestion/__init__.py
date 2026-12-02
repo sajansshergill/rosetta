@@ -1,0 +1,1 @@
+"""Raw extracts -> bronze (append-only, all-string) with a data quality gate."""
