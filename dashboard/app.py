@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
 load_dotenv(ROOT / ".env")
 
 from dashboard import data_access as da  # noqa: E402
+from dashboard._cloud import require_warehouse  # noqa: E402
 from dashboard.components.kpi_cards import render_kpi_row  # noqa: E402
 
 st.set_page_config(page_title="Rosetta", page_icon="R", layout="wide")
@@ -46,15 +47,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-if not da.ready():
-    st.markdown(
-        '<div class="rosetta-hero"><p class="pill">Setup</p>'
-        '<h1 class="rosetta-brand">Rosetta</h1>'
-        '<p class="rosetta-sub">No warehouse yet. Build the local pipeline first.</p></div>',
-        unsafe_allow_html=True,
-    )
-    st.code("make pipeline\nmake dashboard", language="bash")
-    st.stop()
+require_warehouse()
 
 week_options = da.weeks()
 week = st.sidebar.selectbox("Week starting", week_options, index=0, key="week")

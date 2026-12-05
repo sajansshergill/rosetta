@@ -13,15 +13,13 @@ if str(ROOT) not in sys.path:
 load_dotenv(ROOT / ".env")
 
 from assistant.agent import ask
-from dashboard import data_access as da
+from dashboard._cloud import require_warehouse
 
 st.set_page_config(page_title="Ask Rosetta", layout="wide")
 st.header("Ask Rosetta")
 st.caption("Tool-only assistant — answers only through governed metric contracts.")
 
-if not da.ready():
-    st.warning("Run `make pipeline` first.")
-    st.stop()
+require_warehouse()
 
 if "chat" not in st.session_state:
     st.session_state.chat = []

@@ -11,15 +11,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from dashboard import data_access as da
+from dashboard._cloud import require_warehouse
 from dashboard.components.kpi_cards import render_kpi_row
 
 st.set_page_config(page_title="Definitions · Rosetta", layout="wide")
 st.header("Definitions")
 st.write("Same week under every metric contract. Owners and date logic differ on purpose.")
 
-if not da.ready():
-    st.warning("Run `make pipeline` first.")
-    st.stop()
+require_warehouse()
 
 week = st.sidebar.selectbox("Week starting", da.weeks(), index=0)
 contracts = da.load_contracts()

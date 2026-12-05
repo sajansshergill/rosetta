@@ -35,6 +35,17 @@ def ready() -> bool:
         return False
 
 
+def ensure_ready() -> bool:
+    """Return True when the warehouse exists, building a demo DB on first cloud/local launch."""
+    if ready():
+        return True
+    from dashboard.bootstrap import ensure_warehouse
+
+    ensure_warehouse()
+    load_contracts.cache_clear()
+    return ready()
+
+
 def connect() -> duckdb.DuckDBPyConnection:
     return duckdb.connect(str(db_path()), read_only=True)
 

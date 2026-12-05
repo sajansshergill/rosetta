@@ -43,9 +43,10 @@ def _parse_ts_expr(ts_col: str, tz_col: str) -> str:
 def build(db_path: Path = DEFAULT_DB) -> dict[str, int]:
     con = connect(db_path)
     _load_seeds(con)
-    con.execute("create schema if not exists silver")
-    con.execute("create schema if not exists gold")
-    con.execute("create schema if not exists metrics")
+    # Rebuild analytical schemas so we don't clash with dbt views of the same names.
+    for schema in ("silver", "gold", "metrics"):
+        con.execute(f"drop schema if exists {schema} cascade")
+        con.execute(f"create schema {schema}")
 
     # ---- silver: typed, deduped, timezone-normalized --------------------------
     con.execute("""

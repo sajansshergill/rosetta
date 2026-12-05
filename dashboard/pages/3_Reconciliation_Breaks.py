@@ -11,13 +11,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from dashboard import data_access as da
+from dashboard._cloud import require_warehouse
 
 st.set_page_config(page_title="Reconciliation · Rosetta", layout="wide")
 st.header("Reconciliation breaks")
 
-if not da.ready():
-    st.warning("Run `make pipeline` first.")
-    st.stop()
+require_warehouse()
 
 summary = da.break_summary()
 if summary.empty:
