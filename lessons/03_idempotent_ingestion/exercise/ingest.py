@@ -27,7 +27,11 @@ def file_hash(path: Path) -> str:
         ... h.update(chunk) ...
         return h.hexdigest()
     """
-    raise NotImplementedError
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def load_file(con: duckdb.DuckDBPyConnection, path: Path, table: str) -> dict:
@@ -44,4 +48,33 @@ def load_file(con: duckdb.DuckDBPyConnection, path: Path, table: str) -> dict:
       f. Count the rows in this batch, insert a row into bronze._load_log,
          and return {"status": "loaded", "rows": <count>, "batch_id": batch_id}
     """
-    raise NotImplementedError
+    ensure_log(con)
+    digest = file_hash(path)
+    seen = con.execute(
+        "select count(*) from bronze._load_log where table_name = ? and file_hash = ?",
+        [table, digest],
+    ).fetchone()[0]
+    if seen:
+        return {"status": "skipped", "rows": 0}
+
+    loaded_at = datetime.now(UTC).replace(tzinfo=None)
+    batch_id = f"{loaded_at:%Y%m%dT%H%M%S%f}-{digest[:8]}"
+    select = f"""
+        select *, '{batch_id}' as _batch_id, timestamp '{loaded_at}' as _loaded_at, '{path.name}' as _source_file
+        from read_csv('{path.as_posix()}', header = true, all_varchar = true)
+    """
+    exists = con.execute(
+        "select count(*) from information_schema.tables where table_schema = 'bronze' and table_name = ?",
+        [table],
+    ).fetchone()[0]
+    if exists:
+        con.execute(f"insert into bronze.{table} by name {select}")
+    else:
+        con.execute(f"create table bronze.{table} as {select}")
+
+    rows = con.execute(f"select count(*) from bronze.{table} where _batch_id = ?", [batch_id]).fetchone()[0]
+    con.execute(
+        "insert into bronze._load_log values (?, ?, ?, ?, ?)",
+        [batch_id, table, digest, loaded_at, rows],
+    )
+    return {"status": "loaded", "rows": rows, "batch_id": batch_id}

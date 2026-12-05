@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: dim_product
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: dim_store
+    columns:
+      - name: store_id
+        tests: [unique, not_null]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: dim_channel
+    columns:
+      - name: channel_id
+        tests: [unique, not_null]
+  - name: fct_order_lines
+    columns:
+      - name: order_line_id
+        tests: [unique, not_null]
+  - name: fct_returns
+    columns:
+      - name: refund_id
+        tests: [unique, not_null]
+  - name: fct_shipments
+    columns:
+      - name: shipment_id
+        tests: [unique, not_null]
+  - name: fct_gl_entries
+    columns:
+      - name: entry_id
+        tests: [unique, not_null]
+  - name: bridge_return_to_order_line
+    columns:
+      - name: refund_id
+        tests: [unique, not_null]

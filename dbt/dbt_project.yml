@@ -1,0 +1,39 @@
+name: rosetta
+version: 1.0.0
+config-version: 2
+profile: rosetta
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  gl_drift_tolerance: 0.005
+
+seeds:
+  rosetta:
+    +schema: seed
+
+models:
+  rosetta:
+    staging:
+      +schema: silver
+      +materialized: view
+    intermediate:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+    metrics:
+      +schema: metrics
+      +materialized: table
+
+snapshots:
+  rosetta:
+    +target_schema: snapshots

@@ -27,5 +27,8 @@ build/
 dbt/target/
 dbt/dbt_packages/
 dbt/logs/
+dbt/.user.yml
 .great_expectations/
 uncommitted/
+metrics/_compiled*
+metrics/_compiled_index.json

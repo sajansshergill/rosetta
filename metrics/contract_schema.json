@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["name", "version", "owner", "description", "grain", "date_field", "sql_model"],
+  "properties": {
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "owner": { "type": "string" },
+    "description": { "type": "string" },
+    "grain": { "type": "array", "items": { "type": "string" } },
+    "date_field": { "type": "string" },
+    "sql_model": { "type": "string" },
+    "tests": { "type": "array" }
+  }
+}

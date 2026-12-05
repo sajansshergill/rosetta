@@ -39,29 +39,37 @@ def _blank(s: pd.Series) -> pd.Series:
 
 def check_not_null(s: pd.Series) -> int:
     """TODO: count blank values. Use _blank(s)."""
-    raise NotImplementedError
+    return int(_blank(s).sum())
 
 
 def check_unique(s: pd.Series) -> int:
     """TODO: count rows whose (non-blank) value appears more than once. Ignore blanks.
     Hint: present.duplicated(keep=False) marks EVERY row in a duplicate group."""
-    raise NotImplementedError
+    present = s[~_blank(s)]
+    return int(present.duplicated(keep=False).sum())
 
 
 def check_in_set(s: pd.Series, value_set: list) -> int:
     """TODO: count non-blank values not in value_set (compare as strings)."""
-    raise NotImplementedError
+    return int((~_blank(s) & ~s.astype(str).isin(set(map(str, value_set)))).sum())
 
 
 def check_regex(s: pd.Series, regex: str) -> int:
     """TODO: count non-blank values that don't FULLY match the regex (re.fullmatch)."""
-    raise NotImplementedError
+    rx = re.compile(regex)
+    return int((~_blank(s) & ~s.astype(str).map(lambda v: bool(rx.fullmatch(v)))).sum())
 
 
 def check_between(s: pd.Series, min_value=None, max_value=None) -> int:
     """TODO: count non-blank values that aren't numbers, or are < min_value, or > max_value.
     Hint: pd.to_numeric(..., errors='coerce') turns non-numbers into NaN."""
-    raise NotImplementedError
+    nums = pd.to_numeric(s[~_blank(s)], errors="coerce")
+    bad = nums.isna()
+    if min_value is not None:
+        bad |= nums < min_value
+    if max_value is not None:
+        bad |= nums > max_value
+    return int(bad.sum())
 
 
 @dataclass
@@ -107,9 +115,22 @@ def validate(df: pd.DataFrame, suite: dict) -> Report:
               success = (1 - bad / len(df)) >= kwargs.get('mostly', 1.0)   (empty df passes)
       - append Result(etype, col, severity, bad, success)
     return the Report."""
-    raise NotImplementedError
+    report = Report()
+    for exp in suite["expectations"]:
+        etype = exp["expectation_type"]
+        kw = exp["kwargs"]
+        col = kw["column"]
+        severity = exp.get("meta", {}).get("severity", "critical")
+        if col not in df.columns:
+            report.results.append(Result(etype, col, severity, len(df), False))
+            continue
+        bad = CHECKS[etype](df[col], kw)
+        mostly = kw.get("mostly", 1.0)
+        success = len(df) == 0 or (1 - bad / len(df)) >= mostly
+        report.results.append(Result(etype, col, severity, bad, success))
+    return report
 
 
 def route(df: pd.DataFrame, suite: dict) -> str:
     """TODO: return 'load' if validate(df, suite).passed else 'quarantine'."""
-    raise NotImplementedError
+    return "load" if validate(df, suite).passed else "quarantine"

@@ -1,0 +1,10 @@
+name: gross_sales
+version: 1.2.0
+owner: marketing
+description: Order value at time of purchase (order date grain).
+grain: [date, store_id, channel]
+date_field: order_date
+sql_model: mart_gross_sales
+tests:
+  - fixture: jacket_return_cross_week
+    expect: { week_1: 100.00, week_2: 0.00 }

@@ -23,8 +23,7 @@ class OrderLine:
 
     @property
     def amount(self) -> float:
-        # TODO 1: return unit price x quantity, rounded to 2 decimal places (cents).
-        raise NotImplementedError
+        return round(self.product.unit_price * self.quantity, 2)
 
 
 @dataclass
@@ -43,10 +42,9 @@ class IdFactory:
         self._counters: dict[str, int] = {}
 
     def next(self, prefix: str) -> str:
-        # TODO 2: keep a separate counter per prefix and return e.g. "ORD-0000001",
-        #         then "ORD-0000002". "RFD" starts its own count at 1.
-        #         Hint: f"{prefix}-{n:07d}" zero-pads to 7 digits.
-        raise NotImplementedError
+        n = self._counters.get(prefix, 0) + 1
+        self._counters[prefix] = n
+        return f"{prefix}-{n:07d}"
 
 
 CATALOG = [
@@ -58,10 +56,12 @@ CATALOG = [
 
 
 def generate_orders(n: int, seed: int) -> list[Order]:
-    # TODO 3: build n orders.
-    #   - Create ONE local generator: rng = random.Random(seed). Never call random.random()/random.seed().
-    #   - Use an IdFactory for order ids ("ORD").
-    #   - customer_id: f"C{rng.randint(1, 500):05d}"
-    #   - each order gets 1-3 distinct products (rng.sample(CATALOG, k=rng.randint(1, 3)))
-    #     each with quantity rng.randint(1, 3)
-    raise NotImplementedError
+    rng = random.Random(seed)
+    ids = IdFactory()
+    orders: list[Order] = []
+    for _ in range(n):
+        order = Order(order_id=ids.next("ORD"), customer_id=f"C{rng.randint(1, 500):05d}")
+        picks = rng.sample(CATALOG, k=rng.randint(1, 3))
+        order.lines = [OrderLine(product=p, quantity=rng.randint(1, 3)) for p in picks]
+        orders.append(order)
+    return orders

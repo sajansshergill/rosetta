@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: mart_gross_sales
+    description: Order value at purchase date
+  - name: mart_net_sales
+    description: Gross minus returns dated on return date
+  - name: mart_net_sales_cohort
+    description: Returns attributed to original order week
+  - name: mart_recognized_revenue
+    description: GL posting-date recognized revenue including reserve
+  - name: mart_units_shipped
+    description: Physical outbound units

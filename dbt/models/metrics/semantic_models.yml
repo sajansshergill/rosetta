@@ -1,0 +1,4 @@
+# MetricFlow semantic models are compiled from /metrics/*.yml
+# by `python -m metrics.compile_contracts` into metrics/_compiled_semantic.yml.
+# This file intentionally has no MetricFlow `metrics:` key so dbt parse stays clean.
+version: 2

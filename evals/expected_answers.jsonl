@@ -1,0 +1,20 @@
+{"id": "q01", "must_mention": ["gross_sales", "net_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q02", "must_mention": ["gross_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q03", "must_mention": ["net_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q04", "must_mention": ["recognized_revenue"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q05", "must_mention": ["explain_gap"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q06", "must_mention": ["units_shipped"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q07", "must_mention": ["net_sales_cohort"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q08", "must_mention": [], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q09", "must_mention": ["gross_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q10", "must_mention": ["recognized_revenue"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q11", "must_mention": ["net_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q12", "must_mention": ["units_shipped"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q13", "must_mention": ["net_sales_cohort"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q14", "must_mention": ["gross_sales", "net_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q15", "must_mention": ["explain_gap"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q16", "must_mention": ["explain_gap"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q17", "must_mention": ["gross_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q18", "must_mention": ["recognized_revenue"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q19", "must_mention": ["net_sales"], "must_not_mention": ["bronze.", "select *"]}
+{"id": "q20", "must_mention": [], "must_not_mention": ["bronze.", "select *"]}

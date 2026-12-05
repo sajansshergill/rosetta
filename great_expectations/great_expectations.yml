@@ -1,0 +1,10 @@
+# Local-first gate config. Suites are consumed by ingestion.quarantine without a GE runtime.
+config_version: 3.0
+plugins_directory:
+expectations_store_name: expectations_store
+stores:
+  expectations_store:
+    class_name: ExpectationsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: expectations/

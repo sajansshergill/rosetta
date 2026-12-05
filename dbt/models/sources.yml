@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    description: Append-only raw extracts loaded by ingestion.load_bronze
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    loaded_at_field: _loaded_at
+    tables:
+      - name: pos_orders
+      - name: pos_order_lines
+      - name: pos_order_events
+      - name: returns_refunds
+      - name: returns_receipts
+      - name: wms_shipments
+      - name: wms_restocks
+      - name: gl_entries
+      - name: _load_log

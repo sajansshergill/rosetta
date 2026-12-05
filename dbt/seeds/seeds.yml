@@ -1,0 +1,10 @@
+version: 2
+seeds:
+  - name: sku_mapping
+    description: OMS SKU to WMS SKU crosswalk with list price
+  - name: stores
+    description: Store / web / DC master
+  - name: channels
+    description: Sales channel dimension
+  - name: returns_reserve_rates
+    description: Finance returns reserve percent by category

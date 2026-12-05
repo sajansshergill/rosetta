@@ -1,0 +1,12 @@
+name: net_sales
+version: 1.2.0
+owner: merchandising
+description: Gross sales minus returns, with returns dated on the return date.
+grain: [date, store_id, channel]
+date_field: event_date
+sql_model: mart_net_sales
+tests:
+  - fixture: jacket_return_cross_week
+    expect: { week_1: 100.00, week_2: -100.00 }
+  - fixture: exchange_same_value
+    expect: { week_1: 60.00 }

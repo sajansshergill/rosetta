@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_pos__orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: store_id
+        tests: [not_null]
+      - name: channel_id
+        tests:
+          - not_null
+          - accepted_values:
+              values: [store, online, bopis]
+      - name: order_date
+        tests: [not_null]
+
+  - name: stg_pos__order_lines
+    columns:
+      - name: order_line_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_pos__orders')
+              field: order_id
+      - name: line_amount
+        tests: [not_null]
+
+  - name: stg_returns__refunds
+    columns:
+      - name: refund_id
+        tests: [unique, not_null]
+      - name: refund_amount
+        tests: [not_null]
+
+  - name: stg_returns__receipts
+    columns:
+      - name: return_receipt_id
+        tests: [unique, not_null]
+
+  - name: stg_wms__shipments
+    columns:
+      - name: shipment_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+
+  - name: stg_wms__restocks
+    columns:
+      - name: restock_id
+        tests: [unique, not_null]
+
+  - name: stg_gl__entries
+    columns:
+      - name: entry_id
+        tests: [unique, not_null]
+      - name: account
+        tests:
+          - accepted_values:
+              values: [sales_revenue, returns_reserve, sales_returns, close_adjustment]

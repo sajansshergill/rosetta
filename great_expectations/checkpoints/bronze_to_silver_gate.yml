@@ -1,0 +1,10 @@
+name: bronze_to_silver_gate
+validations:
+  - table: pos_orders
+    expectation_suite: bronze_pos_orders.json
+  - table: returns_refunds
+    expectation_suite: bronze_returns_refunds.json
+  - table: wms_shipments
+    expectation_suite: bronze_wms_shipments.json
+  - table: gl_entries
+    expectation_suite: bronze_gl_entries.json

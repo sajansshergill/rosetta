@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_order_lines_deduped
+    description: POS order lines after removing retry duplicates
+  - name: int_return_matching_exact
+    description: Returns linked by original_order_id + SKU
+  - name: int_return_matching_fuzzy
+    description: Receipt-less / cross-channel returns matched by customer + SKU + amount + time window
+  - name: int_return_matches_unioned
+    columns:
+      - name: refund_id
+        tests: [unique, not_null]
+      - name: match_confidence
+        tests: [not_null]

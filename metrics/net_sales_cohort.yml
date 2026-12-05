@@ -1,0 +1,10 @@
+name: net_sales_cohort
+version: 1.2.0
+owner: marketing
+description: Returns attributed back to the original order date (cohort net).
+grain: [date, store_id, channel]
+date_field: order_date
+sql_model: mart_net_sales_cohort
+tests:
+  - fixture: jacket_return_cross_week
+    expect: { week_1: 0.00, week_2: 0.00 }

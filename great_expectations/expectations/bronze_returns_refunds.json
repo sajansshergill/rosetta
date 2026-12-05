@@ -1,0 +1,34 @@
+{
+  "expectation_suite_name": "bronze_returns_refunds",
+  "expectations": [
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "refund_id"
+      },
+      "meta": {
+        "severity": "critical"
+      }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "kwargs": {
+        "column": "refund_id"
+      },
+      "meta": {
+        "severity": "critical"
+      }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "refund_amount",
+        "min_value": 0.01,
+        "max_value": 100000
+      },
+      "meta": {
+        "severity": "critical"
+      }
+    }
+  ]
+}

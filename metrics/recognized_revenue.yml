@@ -1,0 +1,10 @@
+name: recognized_revenue
+version: 1.2.0
+owner: finance
+description: Booked at shipment, less returns reserve, trued up at close (GL posting date).
+grain: [date, store_id, channel]
+date_field: posting_date
+sql_model: mart_recognized_revenue
+tests:
+  - fixture: jacket_return_cross_week
+    expect: { week_1: 80.00, week_2: -80.00 }

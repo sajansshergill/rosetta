@@ -1,0 +1,8 @@
+lesson07:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('LESSON07_DB') }}"
+      schema: main
+      threads: 1

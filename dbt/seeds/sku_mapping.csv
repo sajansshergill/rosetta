@@ -1,0 +1,13 @@
+product_id,oms_sku,wms_sku,product_name,category,unit_price
+P001,JKT-100,WMS-JKT-100,Classic Jacket,apparel,100.00
+P002,SWT-060,WMS-SWT-060,Crew Sweater,apparel,60.00
+P003,SCK-010,WMS-SCK-010,Crew Socks 3-Pack,accessories,10.00
+P004,HPH-150,WMS-HPH-150,Wireless Headphones,electronics,150.00
+P005,BTS-080,WMS-BTS-080,Chelsea Boots,footwear,80.00
+P006,TEE-025,WMS-TEE-025,Everyday Tee,apparel,25.00
+P007,JNS-070,WMS-JNS-070,Straight Jeans,apparel,70.00
+P008,BAG-120,WMS-BAG-120,Crossbody Bag,accessories,120.00
+P009,SPK-090,WMS-SPK-090,Bluetooth Speaker,electronics,90.00
+P010,SNK-110,WMS-SNK-110,City Sneakers,footwear,110.00
+P011,CAP-020,WMS-CAP-020,Logo Cap,accessories,20.00
+P012,WCH-200,WMS-WCH-200,Field Watch,accessories,200.00

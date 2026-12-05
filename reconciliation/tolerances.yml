@@ -1,0 +1,3 @@
+gl_drift_pct: 0.005
+known_timing_days: 3
+orphan_confidence_floor: 0.5

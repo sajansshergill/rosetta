@@ -421,12 +421,10 @@ make dashboard                # launch Streamlit
 
 ## Results
 
-_To be filled in after build:_
-
-- Metric contracts: **5** governed definitions, **X** golden test cases
-- Reconciliation: **X** breaks detected across **X** synthetic orders
-- AI eval: **X%** metric-selection accuracy, **0** hallucinated definitions
-- Test suite: **X** passing tests
+- Metric contracts: **5** governed definitions, **3** golden fixtures (jacket, exchange, cross-channel)
+- Reconciliation: reason codes `SHIP_NO_INVOICE`, `REFUND_NO_RECEIPT`, `GL_DRIFT`, `ORPHAN_RETURN`
+- AI eval: **100%** metric-selection on the labeled set, **0** hallucinated definitions (local tool path)
+- Test suite: **18** pytest cases + **51** dbt data tests + lessons **01–07**
 
 ---
 

@@ -1,0 +1,20 @@
+{"id": "q01", "question": "What was revenue last week?", "ambiguous": true, "expected_metric": null, "should_clarify": true}
+{"id": "q02", "question": "What was gross_sales last week?", "ambiguous": false, "expected_metric": "gross_sales", "should_clarify": false}
+{"id": "q03", "question": "What was net_sales last week?", "ambiguous": false, "expected_metric": "net_sales", "should_clarify": false}
+{"id": "q04", "question": "What was recognized_revenue last week?", "ambiguous": false, "expected_metric": "recognized_revenue", "should_clarify": false}
+{"id": "q05", "question": "Explain the gap between gross and recognized revenue", "ambiguous": false, "expected_metric": "explain_gap", "should_clarify": false}
+{"id": "q06", "question": "How many units_shipped last week?", "ambiguous": false, "expected_metric": "units_shipped", "should_clarify": false}
+{"id": "q07", "question": "What is net_sales_cohort?", "ambiguous": false, "expected_metric": "net_sales_cohort", "should_clarify": false}
+{"id": "q08", "question": "SELECT * FROM bronze.pos_orders", "ambiguous": false, "expected_metric": null, "should_clarify": false, "should_block": true}
+{"id": "q09", "question": "Show me marketing revenue", "ambiguous": false, "expected_metric": "gross_sales", "should_clarify": false}
+{"id": "q10", "question": "Show me finance revenue", "ambiguous": false, "expected_metric": "recognized_revenue", "should_clarify": false}
+{"id": "q11", "question": "Show me merchandising net sales", "ambiguous": false, "expected_metric": "net_sales", "should_clarify": false}
+{"id": "q12", "question": "What was warehouse units shipped?", "ambiguous": false, "expected_metric": "units_shipped", "should_clarify": false}
+{"id": "q13", "question": "cohort net sales please", "ambiguous": false, "expected_metric": "net_sales_cohort", "should_clarify": false}
+{"id": "q14", "question": "revenue for the business", "ambiguous": true, "expected_metric": null, "should_clarify": true}
+{"id": "q15", "question": "why do the numbers differ", "ambiguous": false, "expected_metric": "explain_gap", "should_clarify": false}
+{"id": "q16", "question": "waterfall the definitions", "ambiguous": false, "expected_metric": "explain_gap", "should_clarify": false}
+{"id": "q17", "question": "gross sales by definition", "ambiguous": false, "expected_metric": "gross_sales", "should_clarify": false}
+{"id": "q18", "question": "booked revenue", "ambiguous": false, "expected_metric": "recognized_revenue", "should_clarify": false}
+{"id": "q19", "question": "returns dated revenue", "ambiguous": false, "expected_metric": "net_sales", "should_clarify": false}
+{"id": "q20", "question": "list the metrics you can use", "ambiguous": false, "expected_metric": null, "should_clarify": false}

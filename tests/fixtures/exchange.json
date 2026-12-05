@@ -1,0 +1,11 @@
+{
+  "scenario": "exchange",
+  "stores": ["S02"],
+  "weeks": ["2026-11-02"],
+  "expect": {
+    "gross_sales": {"2026-11-02": 120.0},
+    "net_sales": {"2026-11-02": 60.0},
+    "net_sales_cohort": {"2026-11-02": 60.0},
+    "units_shipped": {"2026-11-02": 2}
+  }
+}

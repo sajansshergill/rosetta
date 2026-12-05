@@ -1,0 +1,9 @@
+store_id,store_name,region,timezone,store_type
+S01,Boston Newbury,northeast,America/New_York,store
+S02,NYC SoHo,northeast,America/New_York,store
+S03,Chicago Mag Mile,midwest,America/Chicago,store
+S04,Denver 16th St,west,America/Denver,store
+S05,LA Melrose,west,America/Los_Angeles,store
+S06,Seattle Pike,west,America/Los_Angeles,store
+WEB,Digital Storefront,national,America/New_York,web
+DC1,East Coast DC,northeast,America/New_York,dc
